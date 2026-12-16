@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXUS INVENTORY PRO - HUB </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h2>NEXUS</h2>
+                <small>INVENTORY PRO - HUB</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-page="products">
+                <span>▤</span> Products
+            </button>
+
+            <button class="nav-link" data-page="inventory">
+                <span>▣</span> Inventory
+            </button>
+
+            <button class="nav-link" data-page="sales">
+                <span>◈</span> Sales
+            </button>
+
+            <button class="nav-link" data-page="analytics">
+                <span>▥</span> Analytics
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                <span>▧</span> Reports
+            </button>
+
+            <button class="nav-link" data-page="suppliers">
+                <span>.</span>Suppliers
+            </button>
+
+            <button class="nav-link" data-page="pos">
+                <span>/=/</span>Point Of Sales
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">SJ</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System Manager</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">NEXUS / WORKSPACE</p>
+                <h2 id="page-title">Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span></span> SYSTEM ONLINE
+                </div>
+
+                <div class="clock" id="clock">00:00:00</div>
+
+                <button class="avatar">SJ</button>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active-page" id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <span class="eyebrow">BUSINESS OVERVIEW</span>
+
+                    <h1>Inventory Command Center.</h1>
+
+                    <p>Monitor your business operations from one place.</p>
+                </div>
+
+                <div class="banner-icon">N</div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Products</span>
+                        <div class="stat-icon">▤</div>
+                    </div>
+                    <h2 id="stat-products">248</h2>
+                    <small class="positive">+12 this month</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Stock</span>
+                        <div class="stat-icon">▣</div>
+                    </div>
+                    <h2 id="stat-stock">3,840</h2>
+                    <small>Units available</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Revenue</span>
+                        <div class="stat-icon">◈</div>
+                    </div>
+                    <h2 id="stat-revenue">KES 845K</h2>
+                    <small class="positive">+8.4% this month</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Low Stock Alerts</span>
+                        <div class="stat-icon warning">!</div>
+                    </div>
+                    <h2 id="stat-low">08</h2>
+                    <small class="negative">Requires attention</small>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Revenue Overview</h3>
+                            <p>Monthly business performance</p>
+                        </div>
+
+                        <span class="chart-tag">2026</span>
+                    </div>
+
+                    <canvas id="revenueChart"></canvas>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Stock Distribution</h3>
+                            <p>Inventory by category</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span>● Electronics</span>
+                        <span>● Accessories</span>
+                        <span>● Furniture</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel table-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Products</h3>
+                        <p>Latest registered inventory items</p>
+                    </div>
+
+                    <button class="text-btn" onclick="showPage('products')">
+                        View all →
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>SKU</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>STOCK</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recent-products"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="page" id="products">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Product Management</h3>
+                    <p>Manage your business inventory.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openProductModal()">
+                    + Add Product
+                </button>
+            </div>
+
+            <div class="panel">
+
+                <div class="filter-bar">
+                    <input id="product-search" placeholder="Search products...">
+
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option>Electronics</option>
+                        <option>Accessories</option>
+                        <option>Furniture</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>SKU</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>STOCK</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="products-table"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INVENTORY -->
+        <section class="page" id="inventory">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Inventory Operations</h3>
+                    <p>Control incoming and outgoing stock.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Stock In</span>
+                    <h2 id="stock-in">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Stock Out</span>
+                    <h2 id="stock-out">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Available Products</span>
+                    <h2 id="inventory-products">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Low Stock</span>
+                    <h2 id="inventory-low">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Stock Movement History</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>TYPE</th>
+                                <th>QUANTITY</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="movements-table"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SALES -->
+        <section class="page" id="sales">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Sales Management</h3>
+                    <p>Record and monitor business transactions.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openSaleModal()">
+                    + Record Sale
+                </button>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Recent Transactions</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>QUANTITY</th>
+                                <th>UNIT PRICE</th>
+                                <th>TOTAL</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sales-table"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="page" id="analytics">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Business Analytics</h3>
+                    <p>Understand your inventory and sales performance.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <h3>Sales Performance</h3>
+                    <p>Revenue trends across the year.</p>
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <h3>Inventory Distribution</h3>
+                    <p>Current stock across product categories.</p>
+                    <canvas id="inventoryChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Business Reports</h3>
+                    <p>Generate and export inventory information.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Products</span>
+                    <h2 id="report-products">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Stock Units</span>
+                    <h2 id="report-stock">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Sales</span>
+                    <h2 id="report-sales">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Revenue</span>
+                    <h2 id="report-revenue">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Export Reports</h3>
+                <p>Download your current sample business data.</p>
+
+                <div class="export-actions">
+                    <button class="primary-btn" onclick="exportProducts()">
+                        Export Products CSV
+                    </button>
+
+                    <button class="secondary-btn" onclick="exportSales()">
+                        Export Sales CSV
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        
+
+        <!----POINT OF SALE PAGE SECTION---->
+        <section id="page"class="pos">
+            <div class="page-header">
+                <div>
+                    <h1>Point of Sale</h1>
+                    <p>Create and process customer orders</p>
+                </div>
+            </div>
+            <div class="pos-layout">
+                <div class="pos-products">
+                    <input type="text" id="posSearch" placeholder="Search Products..." oninput="renderPOSProducts()"/>
+
+                    <div id="posProducts" class="pos-product-grid"></div>
+                </div>
+
+                <div class="pos-cart">
+                    <h2>Shopping Cart</h2>
+                    <div id="cartItems"></div>
+
+                    <h3 id="cartTotal">Total: Ksh 0.00</h3>
+
+                    <select id="paymentMethod">
+                        <option value="Cash">Cash</option>
+                        <option value="M-Pesa">M-Pesa</option>
+                        <option value="Card">Card</option>
+                    </select>
+
+                    <button class="primary-btn" onclick="checkoutPOS()">
+                        Complete Sale
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            NEXUS INVENTORY PRO <span>•</span> VERSION 1.0.0
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="product-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h3 id="product-modal-title">Add New Product</h3>
+            <button onclick="closeModal('product-modal')">×</button>
+        </div>
+
+        <form id="product-form">
+
+            <input type="hidden" id="product-id">
+
+            <label>Product Name</label>
+            <input id="product-name" required placeholder="Enter product name">
+
+            <label>SKU</label>
+            <input id="product-sku" required placeholder="e.g. NX-001">
+
+            <label>Category</label>
+            <select id="product-category" required>
+                <option value="">Select category</option>
+                <option>Electronics</option>
+                <option>Accessories</option>
+                <option>Furniture</option>
+            </select>
+
+            <label>Price (KES)</label>
+            <input id="product-price" type="number" min="0.01" step="0.01" required>
+
+            <label>Stock Quantity</label>
+            <input id="product-quantity" type="number" min="0" required>
+
+            <label>Minimum Stock</label>
+            <input id="product-minimum" type="number" min="0" value="5" required>
+
+            <button type="submit" class="primary-btn full-btn">
+                Save Product
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- STOCK MODAL -->
+<div class="modal" id="stock-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h3>Stock Operation</h3>
+            <button onclick="closeModal('stock-modal')">×</button>
+        </div>
+
+        <form id="stock-form">
+
+            <label>Product</label>
+            <select id="stock-product" required></select>
+
+            <label>Operation</label>
+            <select id="stock-type">
+                <option value="in">Stock In</option>
+                <option value="out">Stock Out</option>
+            </select>
+
+            <label>Quantity</label>
+            <input type="number" id="stock-quantity" min="1" required>
+
+            <button class="primary-btn full-btn">Process Operation</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SALE MODAL -->
+<div class="modal" id="sale-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h3>Record New Sale</h3>
+            <button onclick="closeModal('sale-modal')">×</button>
+        </div>
+
+        <form id="sale-form">
+
+            <label>Product</label>
+            <select id="sale-product" required></select>
+
+            <label>Quantity Sold</label>
+            <input type="number" id="sale-quantity" min="1" required>
+
+            <button class="primary-btn full-btn">Complete Sale</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
